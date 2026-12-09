@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ff">
+  <meta name="description" content="조영민과 좋아하는 것들을 소개하는 페이지입니다.">
+  <title>조영민을 소개합니다</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24243a;
+      --muted: #62627a;
+      --purple: #5542a8;
+      --paper: #fff;
+      --line: #e8e5f4;
+      --bg: #f5f4ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 20px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 12%, #e7e2ff 0, transparent 34%),
+        radial-gradient(ellipse at 88% 90%, #e2f5ef 0, transparent 30%),
+        var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page { width: min(100%, 760px); }
+
+    .card {
+      overflow: hidden;
+      padding: clamp(24px, 6vw, 56px);
+      border: 1px solid rgba(232, 229, 244, .9);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 20px 60px rgba(49, 40, 91, .10);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--purple);
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 8vw, 4rem);
+      line-height: 1.12;
+      letter-spacing: -.055em;
+      overflow-wrap: anywhere;
+    }
+
+    .intro {
+      max-width: 48ch;
+      margin: 18px 0 34px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.8vw, 1.12rem);
+      line-height: 1.75;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      letter-spacing: -.02em;
+    }
+
+    .likes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .like {
+      min-height: 112px;
+      padding: 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fcfbff;
+    }
+
+    .like-icon { display: block; margin-bottom: 10px; font-size: 1.45rem; }
+    .like-name { font-weight: 700; overflow-wrap: anywhere; }
+
+    .bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .note { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+
+    button {
+      flex: 0 0 auto;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--purple);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+
+    button:hover { background: #403184; transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid #9c8df0; outline-offset: 4px; }
+    button[aria-pressed="true"] { background: #24745c; }
+
+    @media (max-width: 560px) {
+      body { padding: 20px 14px; }
+      .card { border-radius: 22px; }
+      .likes { grid-template-columns: 1fr; gap: 9px; }
+      .like { min-height: 0; display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+      .like-icon { margin: 0; }
+      .bottom { align-items: flex-start; flex-direction: column; }
+      button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="page-title">
+      <p class="eyebrow">A LITTLE INTRODUCTION</p>
+      <h1 id="page-title">안녕하세요,<br>조영민입니다.</h1>
+      <p class="intro">저를 조금 더 잘 알 수 있도록, 제가 좋아하는 것 세 가지를 소개할게요.</p>
+
+      <section aria-labelledby="likes-title">
+        <h2 id="likes-title">제가 좋아하는 것</h2>
+        <ul class="likes">
+          <li class="like"><span class="like-icon" aria-hidden="true">🎮</span><span class="like-name">게임</span></li>
+          <li class="like"><span class="like-icon" aria-hidden="true">💰</span><span class="like-name">돈</span></li>
+          <li class="like"><span class="like-icon" aria-hidden="true">🍕</span><span class="like-name">피자</span></li>
+        </ul>
+      </section>
+
+      <div class="bottom">
+        <p class="note" id="thanks" aria-live="polite">마음에 들었다면 인사를 남겨 주세요 :)</p>
+        <button type="button" id="hello-button" aria-pressed="false">반가워요 👋</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const button = document.querySelector('#hello-button');
+    const message = document.querySelector('#thanks');
+
+    button.addEventListener('click', () => {
+      const greeted = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(greeted));
+      button.textContent = greeted ? '인사했어요 ✓' : '반가워요 👋';
+      message.textContent = greeted
+        ? '인사해 줘서 고마워요!'
+        : '마음에 들었다면 인사를 남겨 주세요 :)';
+    });
+  </script>
+</body>
+</html>
