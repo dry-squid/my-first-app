@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ff">
-  <meta name="description" content="조영민과 좋아하는 것들을 소개하는 페이지입니다.">
-  <title>조영민을 소개합니다</title>
+  <meta name="description" content="조영민이 좋아하는 것과 그에 얽힌 실제 경험을 정리하는 소개 페이지입니다.">
+  <title>조영민 | 좋아하는 것과 경험</title>
   <style>
     :root {
       color-scheme: light;
       --ink: #24243a;
-      --muted: #62627a;
-      --purple: #5542a8;
+      --muted: #505064;
+      --purple: #49358f;
       --paper: #fff;
-      --line: #e8e5f4;
+      --line: #dedbea;
       --bg: #f5f4ff;
+      --prompt: #f4f1ff;
     }
 
     * { box-sizing: border-box; }
@@ -23,116 +24,160 @@
       min-width: 320px;
       min-height: 100vh;
       margin: 0;
-      padding: 40px 20px;
-      display: grid;
-      place-items: center;
+      padding: 24px;
       color: var(--ink);
-      background:
-        radial-gradient(ellipse at 12% 12%, #e7e2ff 0, transparent 34%),
-        radial-gradient(ellipse at 88% 90%, #e2f5ef 0, transparent 30%),
-        var(--bg);
+      background: var(--bg);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    .page { width: min(100%, 760px); }
+    .page { width: min(100%, 1160px); margin: 0 auto; }
 
-    .card {
-      overflow: hidden;
-      padding: clamp(24px, 6vw, 56px);
-      border: 1px solid rgba(232, 229, 244, .9);
-      border-radius: 28px;
-      background: var(--paper);
-      box-shadow: 0 20px 60px rgba(49, 40, 91, .10);
-    }
+    header { margin-bottom: 20px; }
 
     .eyebrow {
-      margin: 0 0 14px;
+      margin: 0 0 6px;
       color: var(--purple);
-      font-size: .82rem;
-      font-weight: 750;
-      letter-spacing: .12em;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .09em;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.1rem, 8vw, 4rem);
-      line-height: 1.12;
-      letter-spacing: -.055em;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -.04em;
       overflow-wrap: anywhere;
     }
 
     .intro {
-      max-width: 48ch;
-      margin: 18px 0 34px;
+      max-width: 75ch;
+      margin: 8px 0 0;
       color: var(--muted);
-      font-size: clamp(1rem, 2.8vw, 1.12rem);
-      line-height: 1.75;
+      font-size: .98rem;
+      line-height: 1.55;
     }
 
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.08rem;
-      letter-spacing: -.02em;
-    }
-
-    .likes {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .like {
-      min-height: 112px;
-      padding: 18px 16px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: #fcfbff;
-    }
-
-    .like-icon { display: block; margin-bottom: 10px; font-size: 1.45rem; }
-    .like-name { font-weight: 700; overflow-wrap: anywhere; }
-
-    .bottom {
+    .section-heading {
       display: flex;
-      align-items: center;
+      align-items: end;
       justify-content: space-between;
       gap: 16px;
-      margin-top: 32px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
+      margin-bottom: 12px;
     }
 
-    .note { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    h2 { margin: 0; font-size: 1.15rem; letter-spacing: -.02em; }
+
+    .instruction {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .83rem;
+      line-height: 1.4;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 5px 18px rgba(40, 32, 75, .06);
+    }
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+    }
+
+    .icon { font-size: 1.35rem; }
+
+    .story, .evidence {
+      margin: 0;
+      font-size: .88rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .story + .story { margin-top: 7px; }
+
+    .label {
+      display: inline-block;
+      min-width: 44px;
+      margin-right: 4px;
+      color: var(--purple);
+      font-weight: 800;
+    }
+
+    .evidence {
+      margin-top: 11px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #faf9fd;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+
+    .evidence .label { min-width: auto; }
+
+    .proof-highlight .evidence {
+      border-color: var(--purple);
+      background: var(--prompt);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
 
     button {
-      flex: 0 0 auto;
-      min-height: 48px;
-      padding: 0 20px;
+      min-height: 42px;
+      padding: 8px 15px;
       border: 0;
       border-radius: 999px;
       color: #fff;
       background: var(--purple);
       font: inherit;
-      font-weight: 700;
+      font-size: .9rem;
+      font-weight: 750;
       cursor: pointer;
-      transition: background-color .18s ease, transform .18s ease;
     }
 
-    button:hover { background: #403184; transform: translateY(-1px); }
-    button:focus-visible { outline: 3px solid #9c8df0; outline-offset: 4px; }
-    button[aria-pressed="true"] { background: #24745c; }
+    button:hover { background: #38276f; }
+    button:focus-visible { outline: 3px solid #6e57c4; outline-offset: 3px; }
 
-    @media (max-width: 560px) {
+    .status {
+      min-width: 0;
+      margin: 0;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.4;
+    }
+
+    .privacy-note {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 760px) {
       body { padding: 20px 14px; }
-      .card { border-radius: 22px; }
-      .likes { grid-template-columns: 1fr; gap: 9px; }
-      .like { min-height: 0; display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
-      .like-icon { margin: 0; }
-      .bottom { align-items: flex-start; flex-direction: column; }
-      button { width: 100%; }
+      .cards { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .card { padding: 16px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -141,38 +186,68 @@
   </style>
 </head>
 <body>
-  <main class="page">
-    <section class="card" aria-labelledby="page-title">
-      <p class="eyebrow">A LITTLE INTRODUCTION</p>
-      <h1 id="page-title">안녕하세요,<br>조영민입니다.</h1>
-      <p class="intro">저를 조금 더 잘 알 수 있도록, 제가 좋아하는 것 세 가지를 소개할게요.</p>
+  <main class="page" id="page">
+    <header>
+      <p class="eyebrow">나의 관심사와 경험</p>
+      <h1>안녕하세요, 조영민입니다.</h1>
+      <p class="intro">제가 좋아하는 게임·돈·피자를 소개합니다. 아래 상황·행동·결과는 제가 들려준 경험을 바탕으로 정리했으며, 근거는 현재 본인 회고 문장입니다. 별도의 게임 화면이나 기록은 아직 첨부하지 않았습니다.</p>
+    </header>
 
-      <section aria-labelledby="likes-title">
-        <h2 id="likes-title">제가 좋아하는 것</h2>
-        <ul class="likes">
-          <li class="like"><span class="like-icon" aria-hidden="true">🎮</span><span class="like-name">게임</span></li>
-          <li class="like"><span class="like-icon" aria-hidden="true">💰</span><span class="like-name">돈</span></li>
-          <li class="like"><span class="like-icon" aria-hidden="true">🍕</span><span class="like-name">피자</span></li>
-        </ul>
-      </section>
-
-      <div class="bottom">
-        <p class="note" id="thanks" aria-live="polite">마음에 들었다면 인사를 남겨 주세요 :)</p>
-        <button type="button" id="hello-button" aria-pressed="false">반가워요 👋</button>
+    <section aria-labelledby="activities-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="activities-title">좋아하는 것과 연결한 활동</h2>
+          <p class="instruction">근거 문장을 누르면 세 항목의 근거 칸이 강조됩니다.</p>
+        </div>
       </div>
+
+      <div class="cards">
+        <article class="card" aria-labelledby="game-title">
+          <h3 id="game-title"><span class="icon" aria-hidden="true">🎮</span>게임</h3>
+          <p class="story"><span class="label">상황</span><span>《하츠 오브 아이언 IV》 멀티플레이에서 친구는 프랑스, 나는 독일을 맡았다.</span></p>
+          <p class="story"><span class="label">행동</span><span>베르사유 조약을 불평등하고 민족자결주의에 어긋난다고 비판하며 조약을 파기하고, 재군비를 추진한 뒤 라인란트에 진주했다.</span></p>
+          <p class="story"><span class="label">결과</span><span>친구의 프랑스는 조약 위반을 이유로 선전포고했고, 루르 공업지대를 장악했다.</span></p>
+          <p class="evidence"><span class="label">근거</span><span>본인 회고: 라인란트 진주 뒤 프랑스가 선전포고하고 루르를 점령했다.</span></p>
+        </article>
+
+        <article class="card" aria-labelledby="money-title">
+          <h3 id="money-title"><span class="icon" aria-hidden="true">💰</span>돈과 게임 속 경제</h3>
+          <p class="story"><span class="label">상황</span><span>《아노 1800》 멀티플레이에서 친구와 같은 편으로 시작해 나는 경제, 친구는 군사를 맡았다.</span></p>
+          <p class="story"><span class="label">행동</span><span>재정이 빠듯해지자 전쟁 중이 아니니 전열함을 팔고 긴축재정을 하자고 친구에게 제안했다.</span></p>
+          <p class="story"><span class="label">결과</span><span>긴축을 시작하려던 때 해적의 선전포고를 받았다. 미리 정한 전시 물자 긴급 불출 방침에 따라 전시경제로 전환해 해적을 소탕한 뒤 군축을 진행했다.</span></p>
+          <p class="evidence"><span class="label">근거</span><span>본인 회고: 해적을 소탕한 뒤 긴축 대신 계획했던 군축을 진행했다.</span></p>
+        </article>
+
+        <article class="card" aria-labelledby="pizza-title">
+          <h3 id="pizza-title"><span class="icon" aria-hidden="true">🍕</span>피자</h3>
+          <p class="story"><span class="label">상황</span><span>친구와 게임을 하다가 배가 고파져 무엇을 먹을지 고민했다.</span></p>
+          <p class="story"><span class="label">행동</span><span>먹을 것을 고를 때 열 번 중 아홉 번은 피자를 주문했다.</span></p>
+          <p class="story"><span class="label">결과</span><span>피자를 맛있게 먹고 기분이 좋아졌다.</span></p>
+          <p class="evidence"><span class="label">근거</span><span>본인 회고: 친구와 게임하던 중 피자를 주문해 먹었고, 맛있어서 기분이 좋아졌다.</span></p>
+        </article>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="evidence-button" aria-pressed="false">근거 칸 강조</button>
+        <p class="status" id="status" aria-live="polite">근거 칸은 현재 안내 상태입니다.</p>
+      </div>
+      <p class="privacy-note">공개 전 확인: 사람 이름·기관 이름·연락처를 지우고, 사진에 얼굴이나 개인정보가 있으면 가려 주세요. 실제 있었던 일과 공개해도 되는 정보만 게시하세요.</p>
     </section>
   </main>
-  <script>
-    const button = document.querySelector('#hello-button');
-    const message = document.querySelector('#thanks');
 
-    button.addEventListener('click', () => {
-      const greeted = button.getAttribute('aria-pressed') !== 'true';
-      button.setAttribute('aria-pressed', String(greeted));
-      button.textContent = greeted ? '인사했어요 ✓' : '반가워요 👋';
-      message.textContent = greeted
-        ? '인사해 줘서 고마워요!'
-        : '마음에 들었다면 인사를 남겨 주세요 :)';
+  <script>
+    const page = document.querySelector('#page');
+    const evidenceButton = document.querySelector('#evidence-button');
+    const status = document.querySelector('#status');
+
+    evidenceButton.addEventListener('click', () => {
+      const highlighted = evidenceButton.getAttribute('aria-pressed') !== 'true';
+      evidenceButton.setAttribute('aria-pressed', String(highlighted));
+      page.classList.toggle('proof-highlight', highlighted);
+      evidenceButton.textContent = highlighted ? '근거 강조 해제' : '근거 칸 강조';
+      status.textContent = highlighted
+        ? '세 항목의 근거 칸을 강조했습니다.'
+        : '근거 칸 강조를 해제했습니다.';
     });
   </script>
 </body>
